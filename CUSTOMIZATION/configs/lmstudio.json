@@ -1,0 +1,85 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+
+  "_comment": "OpenCode Configuration for LM Studio with Qwen3-VL-30B",
+  "_author": "AI-IAN",
+  "_date": "2025-11-08",
+
+  "model": "lmstudio/qwen/qwen3-vl-30b",
+
+  "provider": {
+    "lmstudio": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "LM Studio (local)",
+      "options": {
+        "baseURL": "http://10.2.0.2:1234/v1"
+      },
+      "models": {
+        "qwen/qwen3-vl-30b": {
+          "name": "Qwen3-VL-30B (local)",
+          "tool_call": true,
+          "vision": true,
+          "cost": {
+            "input": 0,
+            "output": 0
+          },
+          "context": 32768
+        }
+      }
+    }
+  },
+
+  "agent": {
+    "build": {
+      "model": "lmstudio/qwen/qwen3-vl-30b",
+      "temperature": 0.7,
+      "top_p": 0.9,
+      "permission": {
+        "edit": "allow",
+        "bash": {
+          "*": "allow"
+        },
+        "webfetch": "allow"
+      }
+    },
+    "general": {
+      "model": "lmstudio/qwen/qwen3-vl-30b",
+      "temperature": 0.5
+    },
+    "plan": {
+      "model": "lmstudio/qwen/qwen3-vl-30b",
+      "temperature": 0.3,
+      "permission": {
+        "edit": "deny",
+        "bash": {
+          "ls": "allow",
+          "find": "allow",
+          "cat": "allow"
+        }
+      }
+    }
+  },
+
+  "tools": {
+    "read": true,
+    "write": true,
+    "edit": true,
+    "multiedit": true,
+    "grep": true,
+    "glob": true,
+    "bash": true,
+    "webfetch": true,
+    "lsp-hover": true,
+    "lsp-diagnostics": true,
+    "lsp-completion": true,
+    "task": true,
+    "todowrite": true,
+    "todoread": true
+  },
+
+  "theme": "opencode",
+
+  "command": {},
+
+  "mcp": {}
+}
